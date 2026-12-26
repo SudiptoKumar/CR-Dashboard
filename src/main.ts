@@ -7,7 +7,8 @@ import { buildAnnouncement } from './announcement';
 import { ClassroomSelector } from './classroom';
 import { ALL_SUBJECTS, ALL_TEACHERS, ROUTINE, SHORT_NAMES } from './data';
 import { byId, escapeHtml } from './dom';
-import { copyTextNative, initNative, openExternal } from './native';
+import { copyTextNative, initNative, shareToWhatsApp } from './native';
+import { haptic } from './haptics';
 import {
   closePopover,
   createPopoverTriggerHtml,
@@ -202,11 +203,11 @@ function renderRoutineCards(dayName: DayName): void {
       </div>`;
     container.appendChild(card);
 
-    setupPopoverTrigger(card.querySelector<PopoverTrigger>(`#sel-${i}`), teacherOpts, false, () => updateTimes());
+    setupPopoverTrigger(card.querySelector<PopoverTrigger>(`#sel-${i}`), teacherOpts, false, (val) => { haptic(val === 'CANCELLED' ? 'cancelClass' : 'select'); updateTimes(); });
     const timeBtn = card.querySelector<HTMLButtonElement>(`#time-${i}`);
     timeBtn?.addEventListener('click', () => openTimePicker(timeBtn));
-    card.querySelector(`#chk-2hr-${i}`)?.addEventListener('change', updateTimes);
-    card.querySelector(`#chk-online-${i}`)?.addEventListener('change', updateTimes);
+    card.querySelector(`#chk-2hr-${i}`)?.addEventListener('change', () => { haptic('toggle'); updateTimes(); });
+    card.querySelector(`#chk-online-${i}`)?.addEventListener('change', () => { haptic('toggle'); updateTimes(); });
   });
 
   updateTimes();
@@ -226,6 +227,7 @@ function renderManualCards(dateKey: string, dayName: DayName): void {
       <button type="button" class="btn-add-manual" id="addManualBtn">+ Add Class</button>`;
     container.appendChild(emptyBox);
     emptyBox.querySelector('#addManualBtn')?.addEventListener('click', () => {
+      haptic('add');
       items.push(newManualClass());
       renderCards();
     });
@@ -270,11 +272,11 @@ function renderManualCards(dateKey: string, dayName: DayName): void {
 
     mtimeBtn?.addEventListener('click', () => openTimePicker(mtimeBtn));
     onlineTimeBtn?.addEventListener('click', () => openTimePicker(onlineTimeBtn));
-    setupPopoverTrigger(card.querySelector<PopoverTrigger>(`#msub-${i}`), subjectOpts, true, (val) => { item.subject = val; hidePreview(); });
-    setupPopoverTrigger(card.querySelector<PopoverTrigger>(`#sel-${i}`), teacherOpts, false, (val) => { item.teacher = val; updateTimes(); });
+    setupPopoverTrigger(card.querySelector<PopoverTrigger>(`#msub-${i}`), subjectOpts, true, (val) => { haptic('select'); item.subject = val; hidePreview(); });
+    setupPopoverTrigger(card.querySelector<PopoverTrigger>(`#sel-${i}`), teacherOpts, false, (val) => { haptic(val === 'CANCELLED' ? 'cancelClass' : 'select'); item.teacher = val; updateTimes(); });
 
-    chk2hrEl?.addEventListener('change', () => { item.is2Hr = chk2hrEl.checked; updateTimes(); });
-    chkOnlineEl?.addEventListener('change', () => {
+    chk2hrEl?.addEventListener('change', () => { haptic('toggle'); item.is2Hr = chk2hrEl.checked; updateTimes(); });
+    chkOnlineEl?.addEventListener('change', () => { haptic('toggle');
       item.isOnline = chkOnlineEl.checked;
       if (!item.isOnline && mtimeBtn) {
         item.time = correctToUniversityTime(item.time);
@@ -284,6 +286,7 @@ function renderManualCards(dateKey: string, dayName: DayName): void {
       updateTimes();
     });
     card.querySelector(`#rem-${i}`)?.addEventListener('click', () => {
+      haptic('remove');
       items.splice(i, 1);
       renderCards();
     });
@@ -294,6 +297,7 @@ function renderManualCards(dateKey: string, dayName: DayName): void {
   addBtn.className = 'btn-add-manual';
   addBtn.textContent = '+ Add Class';
   addBtn.addEventListener('click', () => {
+    haptic('add');
     items.push(newManualClass());
     renderCards();
   });
@@ -427,6 +431,7 @@ function generateText(): void {
   });
 
   outputArea.value = buildAnnouncement(dateVal, dayName, classroom.selectedClassroom, activeClasses);
+  haptic('generate');
   previewBox.style.display = 'block';
   actionBtns.style.display = 'flex';
   requestAnimationFrame(() => {
@@ -465,6 +470,7 @@ async function copyText(): Promise<void> {
   }
 
   if (success) {
+    haptic('copy');
     copyBtn.classList.add('copied');
     copyBtn.innerHTML = COPIED_ICON;
     setTimeout(() => {
@@ -472,12 +478,18 @@ async function copyText(): Promise<void> {
       copyBtn.innerHTML = COPY_ICON;
     }, 2000);
   } else {
+    haptic('error');
     alert('Copy failed. Please manually select and copy the text.');
   }
 }
 
-function shareWhatsApp(): void {
-  void openExternal(`https://wa.me/?text=${encodeURIComponent(outputArea.value)}`);
+async function shareWhatsApp(): Promise<void> {
+  haptic('whatsapp');
+  const opened = await shareToWhatsApp(outputArea.value);
+  if (!opened) {
+    haptic('error');
+    alert('WhatsApp app is not installed on this phone.');
+  }
 }
 
 function init(): void {
@@ -486,15 +498,15 @@ function init(): void {
   dateInput.value = toDateInputValue(tomorrow);
 
   dateInput.addEventListener('change', renderCards);
-  prevDayBtn.addEventListener('click', () => shiftDate(-1));
-  nextDayBtn.addEventListener('click', () => shiftDate(1));
+  prevDayBtn.addEventListener('click', () => { haptic('tick'); shiftDate(-1); });
+  nextDayBtn.addEventListener('click', () => { haptic('tick'); shiftDate(1); });
   generateBtn.addEventListener('click', generateText);
   copyBtn.addEventListener('click', () => void copyText());
-  whatsappBtn.addEventListener('click', shareWhatsApp);
-  btnModeRoutine.addEventListener('click', () => switchMode('routine'));
-  btnModeManual.addEventListener('click', () => switchMode('manual'));
+  whatsappBtn.addEventListener('click', () => void shareWhatsApp());
+  btnModeRoutine.addEventListener('click', () => { haptic('mode'); switchMode('routine'); });
+  btnModeManual.addEventListener('click', () => { haptic('mode'); switchMode('manual'); });
 
-  classroom.onChange = hidePreview;
+  classroom.onChange = () => { haptic('tick'); hidePreview(); };
   timePicker.init();
   initPopoverEngine();
   classroom.init();

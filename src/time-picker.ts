@@ -1,4 +1,5 @@
 import { byId } from './dom';
+import { haptic } from './haptics';
 import { correctToUniversityTime, parse24ToParts } from './time';
 
 const FULL_HOURS_LIST: readonly string[] = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
@@ -31,7 +32,7 @@ export class TimePicker {
     this.wheelMinutes = byId<HTMLElement>('wheelMinutes');
     this.wheelPeriod = byId<HTMLElement>('wheelPeriod');
 
-    byId<HTMLButtonElement>('pickerCancelBtn').addEventListener('click', () => this.close());
+    byId<HTMLButtonElement>('pickerCancelBtn').addEventListener('click', () => { haptic('tick'); this.close(); });
     byId<HTMLButtonElement>('pickerConfirmBtn').addEventListener('click', () => this.confirm());
     this.modal.addEventListener('click', (e: MouseEvent) => {
       if (e.target === this.modal) this.close();
@@ -104,6 +105,7 @@ export class TimePicker {
     const trigger = this.activeTrigger;
     trigger.dataset['time'] = time24Str;
     trigger.textContent = time12Str;
+    haptic('timeConfirm');
     this.onConfirm(trigger, time24Str, time12Str);
     this.close();
   }
@@ -129,7 +131,10 @@ export class TimePicker {
 
   private setupWheelEvents(columnEl: HTMLElement, onScrollCb: () => void): void {
     let isScrollingTimer: number | undefined;
+    let lastIndex = this.getSelectedWheelIndex(columnEl);
     columnEl.addEventListener('scroll', () => {
+      const idx = this.getSelectedWheelIndex(columnEl);
+      if (idx !== lastIndex) { lastIndex = idx; haptic('tick'); }
       onScrollCb();
       window.clearTimeout(isScrollingTimer);
       isScrollingTimer = window.setTimeout(onScrollCb, 60);

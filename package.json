@@ -1,6 +1,6 @@
 {
   "name": "cr-dashboard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "CR Desk - 6th Semester Finance and Banking class routine announcements. Website + offline Android app, same information.",
@@ -17,9 +17,9 @@
   "dependencies": {
     "@capacitor/android": "^9.2.1",
     "@capacitor/app": "^9.0.0",
-    "@capacitor/browser": "^9.0.0",
     "@capacitor/clipboard": "^9.0.3",
     "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
     "@capacitor/splash-screen": "^9.0.0",
     "@capacitor/status-bar": "^9.0.0",
     "@fontsource-variable/inter": "^6.0.0",

@@ -48,10 +48,11 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 - **Online toggle** - moves a class online with its own time; when every class is online the room becomes Zoom App
 - **Wheel time picker** - custom hour / minute / AM-PM wheels, with university hours (09 AM - 04 PM) for manual classes
 - **Generate Announcement** - sorted, formatted WhatsApp-ready text with date, room, times, subjects and teacher short names
-- **Copy and WhatsApp** - one-tap copy, or open WhatsApp with the announcement pre-filled
+- **Copy and WhatsApp** - one-tap copy, or share straight into the WhatsApp app (native share intent, no wa.me website route)
 - **Fully offline Android app** - routine, fonts and logic are bundled in the APK; the Android build asks for no user permissions at all (no INTERNET, no storage, no notifications)
 - **Website and app in sync** - both are built from the same `src/data.ts`, so a routine change updates both together
-- **Native Android feel** - matching status bar, splash screen, launcher icon and back-button handling (closes the picker or popover first)
+- **Native Android feel** - full-screen immersive mode (status and navigation bars hidden, swipe from edge to peek), splash screen, launcher icon and back-button handling (closes the picker or popover first)
+- **Haptic feedback** - a different vibration for every action: generate, copy, WhatsApp, toggles, mode switch, date/classroom steps, teacher select, cancel, add/remove class and time picker
 
 ## How it works
 

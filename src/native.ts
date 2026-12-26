@@ -1,6 +1,5 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
-import { Browser } from '@capacitor/browser';
 import { Clipboard } from '@capacitor/clipboard';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
@@ -17,6 +16,7 @@ export async function initNative(onBack: BackHandler): Promise<void> {
   try {
     await StatusBar.setStyle({ style: Style.Light });
     await StatusBar.setBackgroundColor({ color: '#FDF6EE' });
+    await StatusBar.hide(); // full screen; native side also hides navigation bar
   } catch {
     // Status bar styling is cosmetic; never block startup on it.
   }
@@ -40,10 +40,32 @@ export async function copyTextNative(text: string): Promise<boolean> {
   }
 }
 
-export async function openExternal(url: string): Promise<void> {
+interface WhatsAppSharePlugin {
+  share(options: { text: string }): Promise<{ package: string }>;
+}
+
+const WhatsAppShare = registerPlugin<WhatsAppSharePlugin>('WhatsAppShare');
+
+/**
+ * Share straight into the WhatsApp app.
+ * Android: native ACTION_SEND intent to com.whatsapp (no wa.me website route).
+ * iPhone browser: whatsapp:// scheme opens the app directly.
+ * Other browsers: wa.me web share as the only available route.
+ * Returns false only when the native app has no WhatsApp installed.
+ */
+export async function shareToWhatsApp(text: string): Promise<boolean> {
   if (isNative()) {
-    await Browser.open({ url });
-    return;
+    try {
+      await WhatsAppShare.share({ text });
+      return true;
+    } catch {
+      return false;
+    }
   }
-  window.open(url, '_blank', 'noopener,noreferrer');
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    window.location.href = `whatsapp://send?text=${encodeURIComponent(text)}`;
+    return true;
+  }
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  return true;
 }

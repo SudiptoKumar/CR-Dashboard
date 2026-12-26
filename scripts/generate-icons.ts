@@ -28,15 +28,26 @@ const densities: ReadonlyArray<readonly [string, number, number]> = [
   ['xxxhdpi', 192, 432],
 ];
 
+const PINK = { r: 254, g: 214, b: 223, alpha: 1 };
+
+/** Logo zoomed out 30% (mark at 70% size) on its pink background, so circle icons show it fully. */
+async function paddedLogo(size: number): Promise<Buffer> {
+  const inner = Math.round(size * 0.7);
+  const art = await sharp(LOGO).resize(inner, inner).png().toBuffer();
+  return sharp({ create: { width: size, height: size, channels: 4, background: PINK } })
+    .composite([{ input: art, left: Math.round((size - inner) / 2), top: Math.round((size - inner) / 2) }])
+    .png()
+    .toBuffer();
+}
+
 for (const [density, icon, foreground] of densities) {
   const dir = join('android/app/src/main/res', `mipmap-${density}`);
-  await writePng(join(dir, 'ic_launcher.png'), sharp(LOGO).resize(icon, icon));
+  await writePng(join(dir, 'ic_launcher.png'), sharp(await paddedLogo(icon)));
   await writePng(
     join(dir, 'ic_launcher_round.png'),
-    sharp(LOGO).resize(icon, icon).composite([{ input: await roundMask(icon), blend: 'dest-in' }]),
+    sharp(await paddedLogo(icon)).composite([{ input: await roundMask(icon), blend: 'dest-in' }]),
   );
-  // Adaptive foreground: full logo artwork; its own padding keeps the mark in the safe zone.
-  await writePng(join(dir, 'ic_launcher_foreground.png'), sharp(LOGO).resize(foreground, foreground));
+  await writePng(join(dir, 'ic_launcher_foreground.png'), sharp(await paddedLogo(foreground)));
 }
 
 const splashes: ReadonlyArray<readonly [string, number, number]> = [
@@ -64,6 +75,8 @@ for (const [rel, w, h] of splashes) {
 }
 
 await writePng('docs/logo.png', sharp(LOGO).resize(512, 512));
+// Android 12+ splash icon: the loading logo artwork itself.
+await writePng('android/app/src/main/res/drawable-nodpi/splash_logo.png', sharp(LOADING).resize(768, 768));
 await writePng('public/favicon.png', sharp(LOGO).resize(192, 192));
 await writePng('public/icon-512.png', sharp(LOGO).resize(512, 512));
 await writePng('public/apple-touch-icon.png', sharp(LOGO).resize(180, 180));
