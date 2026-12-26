@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CR Dashboard · FBK</title>
+<meta name="description" content="6th Semester (Finance and Banking) Class Routine Automation">
+<meta name="theme-color" content="#F3F8F4">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
+<body>
+
+<div class="app">
+  <!-- Heading Card -->
+  <div class="header-card">
+    <h1 class="board-title">CR Dashboard</h1>
+    <div class="board-subtitle">Finance and Banking</div>
+    <div class="board-meta">6th Semester</div>
+  </div>
+
+  <!-- Content Card -->
+  <div class="content-card">
+    <div class="date-control">
+      <div class="section-label"><span>Schedule for</span></div>
+      <div class="date-row">
+        <button type="button" class="step-btn" id="prevDay" aria-label="Previous day">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="date-field">
+          <span class="date-text-display" id="dateTextDisplay">DD/MM/YYYY</span>
+          <input type="date" id="datePicker" lang="en-GB" aria-label="Select date">
+          <svg class="calendar-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        </div>
+        <button type="button" class="step-btn" id="nextDay" aria-label="Next day">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="date-sub" id="dayLabel">—</div>
+
+      <!-- Mode Switch Segmented Control -->
+      <div class="mode-switch-wrap">
+        <div class="mode-switch" id="modeSwitch" data-mode="routine" role="tablist" aria-label="Schedule mode">
+          <div class="mode-pill"></div>
+          <button type="button" class="mode-btn active" id="btnModeRoutine" role="tab" aria-selected="true">Routine</button>
+          <button type="button" class="mode-btn" id="btnModeManual" role="tab" aria-selected="false">Manual</button>
+        </div>
+      </div>
+
+      <!-- Classroom Dedicated Card (Single Horizontal Row) -->
+      <div class="classroom-card">
+        <div class="classroom-title">Classroom</div>
+        <div class="classroom-wheel-wrap">
+          <div class="classroom-track" id="roomTrack" tabindex="0" aria-label="Classroom selector">
+            <div class="room-item" data-room="CR-1">CR-1</div>
+            <div class="room-item" data-room="CR-2">CR-2</div>
+            <div class="room-item" data-room="CR-3">CR-3</div>
+            <div class="room-item" data-room="CR-4">CR-4</div>
+            <div class="room-item" data-room="CR-5">CR-5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="class-container" class="card-list"></div>
+
+    <div class="btn-area">
+      <button id="generateBtn" type="button">Generate Announcement</button>
+    </div>
+
+    <div class="preview" id="previewBox">
+      <div class="section-label"><span>Preview</span></div>
+      <div class="ticket">
+        <textarea id="outputArea" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <div class="btn-area">
+      <div class="btn-row" id="actionBtns">
+        <button id="copyBtn" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy</button>
+        <button id="whatsappBtn" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="white" style="vertical-align:middle;margin-right:4px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SINGLE GLOBAL FLOATING POPOVER -->
+<div class="popover-menu" id="globalPopoverMenu" role="listbox"></div>
+
+<!-- CUSTOM WHEEL TIME PICKER MODAL -->
+<div class="picker-modal" id="timePickerModal" role="dialog" aria-modal="true" aria-label="Select Time">
+  <div class="picker-sheet">
+    <div class="picker-header">
+      <button type="button" class="picker-btn cancel" id="pickerCancelBtn">Cancel</button>
+      <span class="picker-title">Select Time</span>
+      <button type="button" class="picker-btn confirm" id="pickerConfirmBtn">Done</button>
+    </div>
+    <div class="picker-wheels-container">
+      <div class="picker-selection-highlight"></div>
+      <div class="picker-mask"></div>
+
+      <!-- Hours Wheel -->
+      <div class="picker-wheel-column" id="wheelHours" tabindex="0" aria-label="Hours"></div>
+      
+      <div class="picker-wheel-divider">:</div>
+
+      <!-- Minutes Wheel -->
+      <div class="picker-wheel-column" id="wheelMinutes" tabindex="0" aria-label="Minutes"></div>
+
+      <!-- Period Wheel (AM/PM) -->
+      <div class="picker-wheel-column" id="wheelPeriod" tabindex="0" aria-label="Period"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
