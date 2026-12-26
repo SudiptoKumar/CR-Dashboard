@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "CR Dashboard - Finance and Banking 6th Semester class routine announcement app",
+  "description": "CR Desk - 6th Semester Finance and Banking class routine announcements. Website + offline Android app, same information.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
