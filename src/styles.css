@@ -37,7 +37,7 @@ body {
   margin: 0;
   display: flex;
   justify-content: center;
-  padding: 24px 16px;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
 }
@@ -54,7 +54,6 @@ body {
   justify-content: center;
   background: #FCF8EF;
   opacity: 1;
-  transition: opacity 0.35s ease;
 }
 #loadingScreen img {
   width: min(74vw, 360px);
@@ -62,11 +61,7 @@ body {
   display: block;
 }
 #loadingScreen.hide {
-  opacity: 0;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  #loadingScreen { transition: none; }
+  display: none;
 }
 
 :focus-visible {

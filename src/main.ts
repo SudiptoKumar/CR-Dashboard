@@ -516,7 +516,7 @@ function init(): void {
   window.setTimeout(() => {
     const loading = document.getElementById('loadingScreen');
     loading?.classList.add('hide');
-    window.setTimeout(() => loading?.remove(), 400);
+    loading?.remove();
   }, 1000);
 
   void initNative(() => {

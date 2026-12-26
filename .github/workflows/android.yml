@@ -70,11 +70,11 @@ jobs:
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
           sha256sum "$APK"
           ls -lh "$APK"
-          cp "$APK" "CR-Desk-v1.0.2.apk"
+          cp "$APK" "CR-Desk-v1.0.3.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CR-Desk-v1.0.2
-          path: CR-Desk-v1.0.2.apk
+          name: CR-Desk-v1.0.3
+          path: CR-Desk-v1.0.3.apk
           if-no-files-found: error

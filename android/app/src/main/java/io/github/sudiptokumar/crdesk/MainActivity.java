@@ -30,10 +30,11 @@ public class MainActivity extends BridgeActivity {
      * icons on cream. No black bar.
      */
     private void applyThemedBars() {
-        int cream = Color.parseColor("#FDF6EE");
-        getWindow().setStatusBarColor(cream);
-        getWindow().setNavigationBarColor(cream);
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
+        // Edge-to-edge: app cream background fills behind the bars, so the
+        // status bar area is cream (not black) with dark time/battery icons.
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         WindowInsetsControllerCompat controller =
             WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         controller.show(WindowInsetsCompat.Type.systemBars());
