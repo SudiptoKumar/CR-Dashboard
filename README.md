@@ -28,6 +28,7 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 ## Screenshots
 
 <p align="center">
+  <img src="docs/screenshots/phone-loading.png" alt="CR Desk loading screen" width="240">
   <img src="docs/screenshots/phone-routine.png" alt="Routine mode" width="240">
   <img src="docs/screenshots/phone-generated.png" alt="Generated announcement preview" width="240">
   <img src="docs/screenshots/phone-manual.png" alt="Manual mode" width="240">
@@ -51,7 +52,7 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 - **Copy and WhatsApp** - one-tap copy, or share straight into the WhatsApp app (native share intent, no wa.me website route)
 - **Fully offline Android app** - routine, fonts and logic are bundled in the APK; the Android build asks for no runtime permissions at all (no INTERNET, no storage, no notifications; only the normal VIBRATE permission for haptic feedback)
 - **Website and app in sync** - both are built from the same `src/data.ts`, so a routine change updates both together
-- **Native Android feel** - same cream theme across the whole screen with the status bar visible (time/battery info kept, dark icons on cream, no black bar), opening directly with no loading screen, splash screen, launcher icon and back-button handling (closes the picker or popover first)
+- **Native Android feel** - same cream theme across the whole screen with the status bar visible (time/battery info kept, dark icons on cream, no black bar), one white loading screen with the logo and CR Desk text for 1 second, then the interface, launcher icon and back-button handling (closes the picker or popover first)
 - **Haptic feedback** - a different light vibration for every action: generate, copy, WhatsApp, toggles, mode switch, date/classroom steps, teacher select, cancel, add/remove class and time picker
 
 ## How it works
