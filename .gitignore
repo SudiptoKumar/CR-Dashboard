@@ -14,3 +14,6 @@ android/capacitor-cordova-android-plugins/
 *.jks
 keystore.properties
 .signing/
+
+# Built APK candidates stay local, not in the repo
+release/
