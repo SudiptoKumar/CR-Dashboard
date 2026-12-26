@@ -90,7 +90,10 @@ export class TimePicker {
 
     const hour12 = parseInt(this.activeHoursList[hIdx] ?? '9', 10);
     const minuteStr = MINUTES_LIST[mIdx] ?? '00';
-    const period = PERIODS_LIST[pIdx] ?? 'AM';
+    // University hours have one valid period per hour; never accept 09 PM / 12 AM.
+    const period = this.isUniversityMode
+      ? ([9, 10, 11].includes(hour12) ? 'AM' : 'PM')
+      : (PERIODS_LIST[pIdx] ?? 'AM');
 
     let hour24 = hour12;
     if (period === 'PM' && hour24 < 12) hour24 += 12;

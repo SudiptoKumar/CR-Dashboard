@@ -4,6 +4,7 @@ import { byId } from './dom';
 const ITEM_WIDTH = 75;
 
 export class ClassroomSelector {
+  onChange: (() => void) | null = null;
   selectedClassroom: string = DEFAULT_CLASSROOM;
   private roomTrack: HTMLElement | null = null;
   private isDragging = false;
@@ -103,6 +104,7 @@ export class ClassroomSelector {
     const closest = ROOMS[closestIdx];
     if (closest && this.selectedClassroom !== closest) {
       this.selectedClassroom = closest;
+      this.onChange?.();
     }
   }
 }

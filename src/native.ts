@@ -45,5 +45,5 @@ export async function openExternal(url: string): Promise<void> {
     await Browser.open({ url });
     return;
   }
-  window.open(url, '_blank');
+  window.open(url, '_blank', 'noopener,noreferrer');
 }

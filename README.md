@@ -71,7 +71,7 @@ _Hasan Sir_
 - **Vite** - web build
 - **Capacitor** - Android shell with App, Browser, Clipboard, Splash Screen and Status Bar plugins
 - **Vitest** - unit tests for time conversion, routine data and the exact announcement format
-- **GitHub Actions** - CI on every push, signed release APK builds
+- **GitHub Actions** - CI on push to main and pull requests, signed release APK builds
 - Fonts bundled locally (Inter, Space Grotesk, JetBrains Mono) so the app never needs the network
 
 ## Project structure
@@ -83,6 +83,7 @@ _Hasan Sir_
 - `src/time-picker.ts` - wheel time picker
 - `src/announcement.ts` - announcement text builder
 - `src/native.ts` - Capacitor native bridge (copy, WhatsApp, back button, status bar)
+- `src/types.ts` / `src/dom.ts` - shared types and typed DOM helpers
 - `src/main.ts` - screen rendering and app wiring
 - `src/styles.css` - design tokens and all styling
 - `android/` - Capacitor Android project (package `io.github.sudiptokumar.classcr`)

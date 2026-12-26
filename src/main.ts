@@ -129,8 +129,16 @@ function newManualClass(): ManualClass {
   };
 }
 
+function hidePreview(): void {
+  previewBox.classList.remove('show');
+  actionBtns.classList.remove('show');
+  previewBox.style.display = 'none';
+  actionBtns.style.display = 'none';
+}
+
 function renderCards(): void {
   closePopover();
+  hidePreview();
   const dateVal = parseLocalDate(dateInput.value);
   const dayName = dayNameOf(dateVal);
   dateTextDisplay.textContent = formatDateDDMMYYYY(dateVal);
@@ -262,7 +270,7 @@ function renderManualCards(dateKey: string, dayName: DayName): void {
 
     mtimeBtn?.addEventListener('click', () => openTimePicker(mtimeBtn));
     onlineTimeBtn?.addEventListener('click', () => openTimePicker(onlineTimeBtn));
-    setupPopoverTrigger(card.querySelector<PopoverTrigger>(`#msub-${i}`), subjectOpts, true, (val) => { item.subject = val; });
+    setupPopoverTrigger(card.querySelector<PopoverTrigger>(`#msub-${i}`), subjectOpts, true, (val) => { item.subject = val; hidePreview(); });
     setupPopoverTrigger(card.querySelector<PopoverTrigger>(`#sel-${i}`), teacherOpts, false, (val) => { item.teacher = val; updateTimes(); });
 
     chk2hrEl?.addEventListener('change', () => { item.is2Hr = chk2hrEl.checked; updateTimes(); });
@@ -294,6 +302,7 @@ function renderManualCards(dateKey: string, dayName: DayName): void {
 }
 
 function updateTimes(): void {
+  hidePreview();
   const cards = document.querySelectorAll<HTMLElement>('.class-card');
   let lastEndMins = 0;
 
@@ -433,10 +442,12 @@ const COPY_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16
 const COPIED_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!';
 
 async function copyText(): Promise<void> {
-  outputArea.select();
-  outputArea.setSelectionRange(0, 99999);
-
+  // Native clipboard first: selecting the textarea would pop the soft keyboard in the APK.
   let success = await copyTextNative(outputArea.value);
+  if (!success) {
+    outputArea.select();
+    outputArea.setSelectionRange(0, 99999);
+  }
   if (!success && navigator.clipboard && window.isSecureContext) {
     try {
       await navigator.clipboard.writeText(outputArea.value);
@@ -483,6 +494,7 @@ function init(): void {
   btnModeRoutine.addEventListener('click', () => switchMode('routine'));
   btnModeManual.addEventListener('click', () => switchMode('manual'));
 
+  classroom.onChange = hidePreview;
   timePicker.init();
   initPopoverEngine();
   classroom.init();
