@@ -21,7 +21,7 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 
 ## Get it
 
-- **Website (Android, iPhone, desktop)** - [sudiptokumar.github.io/CR-Dashboard](https://sudiptokumar.github.io/CR-Dashboard/) in any browser; same information as the app, always up to date
+- **Website (Android, iPhone, desktop)** - [crdesk.netlify.app](https://crdesk.netlify.app/) in any browser; same information as the app, always up to date
 - **Android app** - install the signed APK from the GitHub Actions build / release; fully offline, no user permissions
 - **iPhone / iPad** - open the website in Safari, tap **Share**, then **Add to Home Screen**. CR Desk installs with its own icon and name and opens full-screen like an app. (A native iOS build would need a Mac with Xcode and a paid Apple Developer account, so the Home Screen install is the free route.)
 
@@ -133,6 +133,18 @@ Signed release builds run in GitHub Actions (`.github/workflows/android.yml`) us
 
 - GitHub: [SudiptoKumar](https://github.com/SudiptoKumar)
 - Portfolio: [sudiptokumar.vercel.app](https://sudiptokumar.vercel.app)
+
+
+## Make your own semester APK (no fork)
+
+Anyone can produce their own semester version from this repository:
+
+1. Click **Use this template** on GitHub and create your own copy. No fork needed.
+2. Open `src/data.ts` in the GitHub web editor and change only that file: rooms, teacher names, timetable day/time/subject/teacher.
+3. Go to the **Actions** tab, open **Build my semester APK**, click **Run workflow**. You can also type your app name and semester label there.
+4. When the run finishes, download the **CR-Desk-my-semester-APK** artifact and install it on Android.
+
+Website and app always show the same information because both build from the same `src/data.ts`.
 
 ## License
 
