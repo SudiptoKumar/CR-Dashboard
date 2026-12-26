@@ -22,7 +22,7 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 ## Get it
 
 - **Website (Android, iPhone, desktop)** - [sudiptokumar.github.io/CR-Dashboard](https://sudiptokumar.github.io/CR-Dashboard/) in any browser; same information as the app, always up to date
-- **Android app** - install the signed APK from the GitHub Actions build / release; fully offline, no permissions
+- **Android app** - install the signed APK from the GitHub Actions build / release; fully offline, no user permissions
 - **iPhone / iPad** - open the website in Safari, tap **Share**, then **Add to Home Screen**. CR Desk installs with its own icon and name and opens full-screen like an app. (A native iOS build would need a Mac with Xcode and a paid Apple Developer account, so the Home Screen install is the free route.)
 
 ## Screenshots
@@ -49,7 +49,7 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 - **Wheel time picker** - custom hour / minute / AM-PM wheels, with university hours (09 AM - 04 PM) for manual classes
 - **Generate Announcement** - sorted, formatted WhatsApp-ready text with date, room, times, subjects and teacher short names
 - **Copy and WhatsApp** - one-tap copy, or open WhatsApp with the announcement pre-filled
-- **Fully offline Android app** - routine, fonts and logic are bundled in the APK; the Android build asks for no permissions at all
+- **Fully offline Android app** - routine, fonts and logic are bundled in the APK; the Android build asks for no user permissions at all (no INTERNET, no storage, no notifications)
 - **Website and app in sync** - both are built from the same `src/data.ts`, so a routine change updates both together
 - **Native Android feel** - matching status bar, splash screen, launcher icon and back-button handling (closes the picker or popover first)
 
@@ -122,7 +122,7 @@ Signed release builds run in GitHub Actions (`.github/workflows/android.yml`) us
 ## Privacy
 
 - No account, no tracking, no analytics
-- No network requests - the Android app declares no INTERNET permission
+- No network requests - the Android app declares no INTERNET or other user permission
 - Nothing leaves the device except the announcement you choose to copy or send to WhatsApp
 
 ## Author
