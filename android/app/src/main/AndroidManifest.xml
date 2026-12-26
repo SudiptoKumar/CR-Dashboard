@@ -10,11 +10,9 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:label="@string/title_activity_main"
-            android:theme="@style/AppTheme"
-            android:launchMode="singleTask"
+            android:theme="@style/SplashTheme"
             android:exported="true">
 
             <intent-filter>
@@ -24,7 +22,14 @@
 
         </activity>
 
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme"
+            android:launchMode="singleTask"
+            android:exported="false" />
+
     </application>
 
-    <!-- No permissions: the app is fully offline. WhatsApp opens in the external browser. -->
 </manifest>
