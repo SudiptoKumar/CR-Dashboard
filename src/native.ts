@@ -16,7 +16,7 @@ export async function initNative(onBack: BackHandler): Promise<void> {
   try {
     await StatusBar.setStyle({ style: Style.Light });
     await StatusBar.setBackgroundColor({ color: '#FDF6EE' });
-    await StatusBar.hide(); // full screen; native side also hides navigation bar
+    await StatusBar.show(); // status bar visible: time/battery info on cream theme
   } catch {
     // Status bar styling is cosmetic; never block startup on it.
   }

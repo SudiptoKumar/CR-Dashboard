@@ -512,6 +512,13 @@ function init(): void {
   classroom.init();
   renderCards();
 
+  // Loading page: logo visible for 1 second, then open the app.
+  window.setTimeout(() => {
+    const loading = document.getElementById('loadingScreen');
+    loading?.classList.add('hide');
+    window.setTimeout(() => loading?.remove(), 400);
+  }, 1000);
+
   void initNative(() => {
     if (timePicker.isOpen) { timePicker.close(); return true; }
     if (isPopoverOpen()) { closePopover(); return true; }

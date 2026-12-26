@@ -80,3 +80,4 @@ await writePng('android/app/src/main/res/drawable-nodpi/splash_logo.png', sharp(
 await writePng('public/favicon.png', sharp(LOGO).resize(192, 192));
 await writePng('public/icon-512.png', sharp(LOGO).resize(512, 512));
 await writePng('public/apple-touch-icon.png', sharp(LOGO).resize(180, 180));
+await writePng('public/loading-logo.png', sharp(LOADING).resize(768, 768));
