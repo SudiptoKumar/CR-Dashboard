@@ -17,11 +17,6 @@
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-        <item name="android:background">@drawable/splash</item>
-        <!-- Android 12+ splash: show the CR Desk loading logo, not a blank screen -->
-        <item name="android:windowSplashScreenBackground">#FCF8EF</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">#FCF8EF</item>
-        <item name="android:windowSplashScreenAnimationDuration">400</item>
+        <item name="android:background">@color/appBackground</item>
     </style>
 </resources>

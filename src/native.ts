@@ -14,6 +14,13 @@ export type BackHandler = () => boolean;
 export async function initNative(onBack: BackHandler): Promise<void> {
   if (!isNative()) return;
   try {
+    // No native splash layer fading over the app; the in-app loading
+    // page is the single 1-second logo screen.
+    await SplashScreen.hide({ fadeOutDuration: 0 });
+  } catch {
+    // Splash may already be hidden.
+  }
+  try {
     await StatusBar.setStyle({ style: Style.Light });
     await StatusBar.setBackgroundColor({ color: '#FDF6EE' });
     await StatusBar.setOverlaysWebView({ overlay: true });
@@ -24,11 +31,6 @@ export async function initNative(onBack: BackHandler): Promise<void> {
   await App.addListener('backButton', () => {
     if (!onBack()) void App.exitApp();
   });
-  try {
-    await SplashScreen.hide();
-  } catch {
-    // Splash auto-hides from config as a fallback.
-  }
 }
 
 export async function copyTextNative(text: string): Promise<boolean> {
