@@ -43,17 +43,17 @@ export function haptic(action: HapticAction): void {
   void (async () => {
     try {
       switch (action) {
-        case 'tick': await Haptics.selectionChanged(); break;
+        case 'tick': await Haptics.vibrate({ duration: 10 }); break;
         case 'select': await Haptics.impact({ style: ImpactStyle.Light }); break;
-        case 'toggle': await Haptics.impact({ style: ImpactStyle.Light }); await Haptics.selectionChanged(); break;
+        case 'toggle': await Haptics.impact({ style: ImpactStyle.Light }); await Haptics.vibrate({ duration: 15 }); break;
         case 'mode': await Haptics.impact({ style: ImpactStyle.Medium }); break;
-        case 'add': await Haptics.impact({ style: ImpactStyle.Medium }); break;
+        case 'add': await Haptics.vibrate({ duration: 45 }); break;
         case 'remove': await Haptics.vibrate({ duration: 120 }); break;
         case 'cancelClass': await Haptics.notification({ type: NotificationType.Warning }); break;
         case 'generate': await Haptics.notification({ type: NotificationType.Success }); break;
-        case 'copy': await Haptics.impact({ style: ImpactStyle.Medium }); await Haptics.selectionChanged(); break;
+        case 'copy': await Haptics.impact({ style: ImpactStyle.Medium }); await Haptics.vibrate({ duration: 20 }); break;
         case 'whatsapp': await Haptics.impact({ style: ImpactStyle.Heavy }); break;
-        case 'timeConfirm': await Haptics.notification({ type: NotificationType.Success }); break;
+        case 'timeConfirm': await Haptics.notification({ type: NotificationType.Success }); await Haptics.vibrate({ duration: 15 }); break;
         case 'error': await Haptics.notification({ type: NotificationType.Error }); break;
       }
     } catch {

@@ -49,7 +49,7 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 - **Wheel time picker** - custom hour / minute / AM-PM wheels, with university hours (09 AM - 04 PM) for manual classes
 - **Generate Announcement** - sorted, formatted WhatsApp-ready text with date, room, times, subjects and teacher short names
 - **Copy and WhatsApp** - one-tap copy, or share straight into the WhatsApp app (native share intent, no wa.me website route)
-- **Fully offline Android app** - routine, fonts and logic are bundled in the APK; the Android build asks for no user permissions at all (no INTERNET, no storage, no notifications)
+- **Fully offline Android app** - routine, fonts and logic are bundled in the APK; the Android build asks for no runtime permissions at all (no INTERNET, no storage, no notifications; only the normal VIBRATE permission for haptic feedback)
 - **Website and app in sync** - both are built from the same `src/data.ts`, so a routine change updates both together
 - **Native Android feel** - full-screen immersive mode (status and navigation bars hidden, swipe from edge to peek), splash screen, launcher icon and back-button handling (closes the picker or popover first)
 - **Haptic feedback** - a different vibration for every action: generate, copy, WhatsApp, toggles, mode switch, date/classroom steps, teacher select, cancel, add/remove class and time picker
