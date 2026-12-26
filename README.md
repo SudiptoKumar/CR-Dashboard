@@ -13,6 +13,7 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 [![Android APK](https://github.com/SudiptoKumar/CR-Dashboard/actions/workflows/android.yml/badge.svg)](https://github.com/SudiptoKumar/CR-Dashboard/actions/workflows/android.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Capacitor](https://img.shields.io/badge/Capacitor-Android-119EFF?logo=capacitor&logoColor=white)
+![Website](https://img.shields.io/badge/Website-live-D63A1F)
 ![Offline](https://img.shields.io/badge/Works-100%25%20offline-D63A1F)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -20,7 +21,7 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 
 ## Get it
 
-- **Website (Android, iPhone, desktop)** - open the live site below in any browser; same information as the app, always up to date
+- **Website (Android, iPhone, desktop)** - [sudiptokumar.github.io/CR-Dashboard](https://sudiptokumar.github.io/CR-Dashboard/) in any browser; same information as the app, always up to date
 - **Android app** - install the signed APK from the GitHub Actions build / release; fully offline, no permissions
 - **iPhone / iPad** - open the website in Safari, tap **Share**, then **Add to Home Screen**. CR Desk installs with its own icon and name and opens full-screen like an app. (A native iOS build would need a Mac with Xcode and a paid Apple Developer account, so the Home Screen install is the free route.)
 
