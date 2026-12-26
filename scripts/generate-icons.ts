@@ -2,33 +2,22 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 
-const GREEN = '#2F6B45';
-const BG = '#F3F8F4';
-const CAP_PATH = 'M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z';
+// Source artwork supplied by Karn:
+// - assets/cr-desk-logo.png    app logo (mark only, pink background)
+// - assets/cr-desk-loading.png loading/splash logo (mark + CR Desk wordmark, cream background)
+const LOGO = 'assets/cr-desk-logo.png';
+const LOADING = 'assets/cr-desk-loading.png';
+const CREAM = { r: 252, g: 248, b: 239, alpha: 1 };
 
-function capSvg(size: number, capFraction: number, fill: string, background: string | null, round = false): string {
-  const cap = size * capFraction;
-  const offset = (size - cap) / 2;
-  const scale = cap / 24;
-  const bg = background
-    ? round
-      ? `<circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="${background}"/>`
-      : `<rect width="${size}" height="${size}" fill="${background}"/>`
-    : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${bg}<g transform="translate(${offset} ${offset}) scale(${scale})" fill="${fill}"><path d="${CAP_PATH}"/></g></svg>`;
-}
-
-function splashSvg(width: number, height: number): string {
-  const cap = Math.min(width, height) * 0.34;
-  const x = (width - cap) / 2;
-  const y = (height - cap) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="${BG}"/><g transform="translate(${x} ${y}) scale(${cap / 24})" fill="${GREEN}"><path d="${CAP_PATH}"/></g></svg>`;
-}
-
-async function writePng(path: string, svg: string): Promise<void> {
+async function writePng(path: string, input: ReturnType<typeof sharp>): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, await sharp(Buffer.from(svg)).png().toBuffer());
+  await writeFile(path, await input.png().toBuffer());
   console.log('wrote', path);
+}
+
+async function roundMask(size: number): Promise<Buffer> {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="#fff"/></svg>`;
+  return sharp(Buffer.from(svg)).png().toBuffer();
 }
 
 const densities: ReadonlyArray<readonly [string, number, number]> = [
@@ -41,10 +30,13 @@ const densities: ReadonlyArray<readonly [string, number, number]> = [
 
 for (const [density, icon, foreground] of densities) {
   const dir = join('android/app/src/main/res', `mipmap-${density}`);
-  await writePng(join(dir, 'ic_launcher.png'), capSvg(icon, 0.62, '#FFFFFF', GREEN));
-  await writePng(join(dir, 'ic_launcher_round.png'), capSvg(icon, 0.58, '#FFFFFF', GREEN, true));
-  // Adaptive foreground: transparent, cap inside the safe zone.
-  await writePng(join(dir, 'ic_launcher_foreground.png'), capSvg(foreground, 0.52, '#FFFFFF', null));
+  await writePng(join(dir, 'ic_launcher.png'), sharp(LOGO).resize(icon, icon));
+  await writePng(
+    join(dir, 'ic_launcher_round.png'),
+    sharp(LOGO).resize(icon, icon).composite([{ input: await roundMask(icon), blend: 'dest-in' }]),
+  );
+  // Adaptive foreground: full logo artwork; its own padding keeps the mark in the safe zone.
+  await writePng(join(dir, 'ic_launcher_foreground.png'), sharp(LOGO).resize(foreground, foreground));
 }
 
 const splashes: ReadonlyArray<readonly [string, number, number]> = [
@@ -60,10 +52,18 @@ const splashes: ReadonlyArray<readonly [string, number, number]> = [
   ['drawable-land-xxhdpi/splash.png', 1600, 960],
   ['drawable-land-xxxhdpi/splash.png', 1920, 1280],
 ];
+
 for (const [rel, w, h] of splashes) {
-  await writePng(join('android/app/src/main/res', rel), splashSvg(w, h));
+  const size = Math.round(Math.min(w, h) * 0.92);
+  const art = await sharp(LOADING).resize(size, size).png().toBuffer();
+  await writePng(
+    join('android/app/src/main/res', rel),
+    sharp({ create: { width: w, height: h, channels: 4, background: CREAM } })
+      .composite([{ input: art, left: Math.round((w - size) / 2), top: Math.round((h - size) / 2) }]),
+  );
 }
 
-// README logo: rounded green tile, white cap.
-const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${GREEN}"/><g transform="translate(96 96) scale(13.3333)" fill="#FFFFFF"><path d="${CAP_PATH}"/></g></svg>`;
-await writePng('docs/logo.png', logoSvg);
+await writePng('docs/logo.png', sharp(LOGO).resize(512, 512));
+await writePng('public/favicon.png', sharp(LOGO).resize(192, 192));
+await writePng('public/icon-512.png', sharp(LOGO).resize(512, 512));
+await writePng('public/apple-touch-icon.png', sharp(LOGO).resize(180, 180));

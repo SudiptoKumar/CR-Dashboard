@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="docs/logo.png" alt="Class CR logo" width="128" height="128">
+<img src="docs/logo.png" alt="CR Desk logo" width="128" height="128">
 
-# Class CR
+# CR Desk
 
 **6th Semester class routine announcements for Finance and Banking, in one tap.**
 
 Pick the date, adjust the classes, generate a ready-to-send WhatsApp announcement.
-Built as a fully offline Android app with TypeScript and Capacitor.
+One TypeScript codebase for both: the website and the fully offline Android app always show the same routine, teachers, classrooms and announcement format.
 
 [![CI](https://github.com/SudiptoKumar/CR-Dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/SudiptoKumar/CR-Dashboard/actions/workflows/ci.yml)
 [![Android APK](https://github.com/SudiptoKumar/CR-Dashboard/actions/workflows/android.yml/badge.svg)](https://github.com/SudiptoKumar/CR-Dashboard/actions/workflows/android.yml)
@@ -18,6 +18,12 @@ Built as a fully offline Android app with TypeScript and Capacitor.
 
 </div>
 
+## Get it
+
+- **Website (Android, iPhone, desktop)** - open the live site below in any browser; same information as the app, always up to date
+- **Android app** - install the signed APK from the GitHub Actions build / release; fully offline, no permissions
+- **iPhone / iPad** - open the website in Safari, tap **Share**, then **Add to Home Screen**. CR Desk installs with its own icon and name and opens full-screen like an app. (A native iOS build would need a Mac with Xcode and a paid Apple Developer account, so the Home Screen install is the free route.)
+
 ## Screenshots
 
 <p align="center">
@@ -27,7 +33,7 @@ Built as a fully offline Android app with TypeScript and Capacitor.
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/desktop.png" alt="Class CR on desktop" width="720">
+  <img src="docs/screenshots/desktop.png" alt="CR Desk on desktop" width="720">
 </p>
 
 ## Features
@@ -42,7 +48,8 @@ Built as a fully offline Android app with TypeScript and Capacitor.
 - **Wheel time picker** - custom hour / minute / AM-PM wheels, with university hours (09 AM - 04 PM) for manual classes
 - **Generate Announcement** - sorted, formatted WhatsApp-ready text with date, room, times, subjects and teacher short names
 - **Copy and WhatsApp** - one-tap copy, or open WhatsApp with the announcement pre-filled
-- **Fully offline** - routine, fonts and logic are bundled in the app; the Android build asks for no permissions at all
+- **Fully offline Android app** - routine, fonts and logic are bundled in the APK; the Android build asks for no permissions at all
+- **Website and app in sync** - both are built from the same `src/data.ts`, so a routine change updates both together
 - **Native Android feel** - matching status bar, splash screen, launcher icon and back-button handling (closes the picker or popover first)
 
 ## How it works
@@ -86,7 +93,9 @@ _Hasan Sir_
 - `src/types.ts` / `src/dom.ts` - shared types and typed DOM helpers
 - `src/main.ts` - screen rendering and app wiring
 - `src/styles.css` - design tokens and all styling
-- `android/` - Capacitor Android project (package `io.github.sudiptokumar.classcr`)
+- `android/` - Capacitor Android project (package `io.github.sudiptokumar.crdesk`)
+- `assets/` - original CR Desk logo and loading artwork supplied for the app
+- `public/manifest.webmanifest` - Home Screen install info for iPhone and Android browsers
 - `tests/` - Vitest unit tests
 - `scripts/generate-icons.ts` - regenerates launcher icons, splash screens and the README logo
 

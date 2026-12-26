@@ -20,10 +20,10 @@ def signingValue = { String envName, String propName ->
 }
 
 android {
-    namespace = "io.github.sudiptokumar.classcr"
+    namespace = "io.github.sudiptokumar.crdesk"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.sudiptokumar.classcr"
+        applicationId "io.github.sudiptokumar.crdesk"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
         versionName "1.0.0"

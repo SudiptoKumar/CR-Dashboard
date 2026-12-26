@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.github.sudiptokumar.classcr',
-  appName: 'Class CR',
+  appId: 'io.github.sudiptokumar.crdesk',
+  appName: 'CR Desk',
   webDir: 'dist',
   backgroundColor: '#F3F8F4',
   android: {
@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 600,
       launchAutoHide: true,
-      backgroundColor: '#F3F8F4',
+      backgroundColor: '#FCF8EF',
       androidSplashResourceName: 'splash',
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,

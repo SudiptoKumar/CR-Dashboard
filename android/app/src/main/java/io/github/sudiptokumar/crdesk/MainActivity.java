@@ -1,4 +1,4 @@
-package io.github.sudiptokumar.classcr;
+package io.github.sudiptokumar.crdesk;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

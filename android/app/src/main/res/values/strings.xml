@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Class CR</string>
-    <string name="title_activity_main">Class CR</string>
-    <string name="package_name">io.github.sudiptokumar.classcr</string>
-    <string name="custom_url_scheme">io.github.sudiptokumar.classcr</string>
+    <string name="app_name">CR Desk</string>
+    <string name="title_activity_main">CR Desk</string>
+    <string name="package_name">io.github.sudiptokumar.crdesk</string>
+    <string name="custom_url_scheme">io.github.sudiptokumar.crdesk</string>
 </resources>
