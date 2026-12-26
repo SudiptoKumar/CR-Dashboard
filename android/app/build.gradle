@@ -39,6 +39,7 @@ android {
             def ksPath = signingValue('KEYSTORE_PATH', 'storeFile')
             if (ksPath) {
                 storeFile file(ksPath)
+                storeType 'PKCS12'
                 storePassword signingValue('KEYSTORE_PASSWORD', 'storePassword')
                 keyAlias signingValue('KEY_ALIAS', 'keyAlias')
                 keyPassword signingValue('KEY_PASSWORD', 'keyPassword')
