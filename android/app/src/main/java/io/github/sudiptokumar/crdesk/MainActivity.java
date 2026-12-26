@@ -34,6 +34,9 @@ public class MainActivity extends BridgeActivity {
         // status bar area is cream (not black) with dark time/battery icons.
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        int cream = Color.parseColor("#FDF6EE");
+        getWindow().getDecorView().setBackgroundColor(cream);
+        findViewById(android.R.id.content).setBackgroundColor(cream);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         WindowInsetsControllerCompat controller =
             WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
