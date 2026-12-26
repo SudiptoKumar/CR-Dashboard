@@ -13,7 +13,7 @@ One TypeScript codebase for both: the website and the fully offline Android app 
 [![Android APK](https://github.com/SudiptoKumar/CR-Dashboard/actions/workflows/android.yml/badge.svg)](https://github.com/SudiptoKumar/CR-Dashboard/actions/workflows/android.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Capacitor](https://img.shields.io/badge/Capacitor-Android-119EFF?logo=capacitor&logoColor=white)
-![Offline](https://img.shields.io/badge/Works-100%25%20offline-2F6B45)
+![Offline](https://img.shields.io/badge/Works-100%25%20offline-D63A1F)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 </div>

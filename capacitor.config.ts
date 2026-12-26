@@ -4,9 +4,9 @@ const config: CapacitorConfig = {
   appId: 'io.github.sudiptokumar.crdesk',
   appName: 'CR Desk',
   webDir: 'dist',
-  backgroundColor: '#F3F8F4',
+  backgroundColor: '#FDF6EE',
   android: {
-    backgroundColor: '#F3F8F4',
+    backgroundColor: '#FDF6EE',
   },
   plugins: {
     SplashScreen: {
@@ -19,7 +19,7 @@ const config: CapacitorConfig = {
     },
     StatusBar: {
       style: 'LIGHT',
-      backgroundColor: '#F3F8F4',
+      backgroundColor: '#FDF6EE',
     },
   },
 };

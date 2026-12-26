@@ -16,7 +16,7 @@ export async function initNative(onBack: BackHandler): Promise<void> {
   if (!isNative()) return;
   try {
     await StatusBar.setStyle({ style: Style.Light });
-    await StatusBar.setBackgroundColor({ color: '#F3F8F4' });
+    await StatusBar.setBackgroundColor({ color: '#FDF6EE' });
   } catch {
     // Status bar styling is cosmetic; never block startup on it.
   }
