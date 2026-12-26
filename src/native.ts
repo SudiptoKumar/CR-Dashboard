@@ -1,7 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { Clipboard } from '@capacitor/clipboard';
-import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 
 export function isNative(): boolean {
@@ -13,13 +12,6 @@ export type BackHandler = () => boolean;
 
 export async function initNative(onBack: BackHandler): Promise<void> {
   if (!isNative()) return;
-  try {
-    // No native splash layer fading over the app; the in-app loading
-    // page is the single 1-second logo screen.
-    await SplashScreen.hide({ fadeOutDuration: 0 });
-  } catch {
-    // Splash may already be hidden.
-  }
   try {
     await StatusBar.setStyle({ style: Style.Light });
     await StatusBar.setBackgroundColor({ color: '#FDF6EE' });

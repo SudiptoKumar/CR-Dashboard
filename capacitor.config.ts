@@ -9,14 +9,6 @@ const config: CapacitorConfig = {
     backgroundColor: '#FDF6EE',
   },
   plugins: {
-    SplashScreen: {
-      launchShowDuration: 0,
-      launchAutoHide: false,
-      backgroundColor: '#FCF8EF',
-      androidSplashResourceName: 'splash',
-      androidScaleType: 'FIT_CENTER',
-      showSpinner: false,
-    },
     StatusBar: {
       style: 'LIGHT',
       backgroundColor: '#FDF6EE',
